@@ -1,0 +1,48 @@
+{
+  "scenario_id": "scenario-001",
+  "name": "Agent research to marketplace install",
+  "description": "Simulate an agent research task that ends with a marketplace skill install and device adjustment.",
+  "kind": "workflow",
+  "deterministic_seed": 7,
+  "tags": ["agent", "marketplace", "device"],
+  "steps": [
+    {
+      "step_id": "step-001",
+      "name": "Research target workflow",
+      "step_type": "agent",
+      "action": "agent.research",
+      "input_payload": {"topic": "lighting automation pack"},
+      "estimated_cost_usd": 0.14,
+      "estimated_duration_ms": 340,
+      "risk_level": "low",
+      "failure_mode": "none",
+      "expectation": {"summary_contains": "research brief", "status": "completed"}
+    },
+    {
+      "step_id": "step-002",
+      "name": "Install marketplace skill",
+      "step_type": "skill",
+      "target_id": "vapi-market-01",
+      "action": "skill.install",
+      "input_payload": {"skill_name": "NightShift Scene Pack"},
+      "estimated_cost_usd": 0.02,
+      "estimated_duration_ms": 220,
+      "risk_level": "medium",
+      "failure_mode": "none",
+      "expectation": {"summary_contains": "installed", "status": "completed"}
+    },
+    {
+      "step_id": "step-003",
+      "name": "Adjust studio lighting",
+      "step_type": "device",
+      "target_id": "vdev-light-01",
+      "action": "device.command",
+      "input_payload": {"capability": "light.set_brightness", "brightness": 35},
+      "estimated_cost_usd": 0.0,
+      "estimated_duration_ms": 160,
+      "risk_level": "medium",
+      "failure_mode": "none",
+      "expectation": {"summary_contains": "executed", "status": "completed"}
+    }
+  ]
+}

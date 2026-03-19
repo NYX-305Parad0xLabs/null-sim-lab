@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>null-sim-lab</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <h1>null-sim-lab</h1>
+          <p>Pre-execution simulation for Parad0x workflows, agents, skills, automations, and device actions.</p>
+        </div>
+        <button id="run-selected">Run selected scenario</button>
+        <button id="create-scenario">Create cloned scenario</button>
+        <section class="panel compact">
+          <h2>Virtual targets</h2>
+          <div id="targets"></div>
+        </section>
+      </aside>
+      <main class="content">
+        <section class="hero">
+          <div class="metric"><span>Scenarios</span><strong id="scenario-count">0</strong></div>
+          <div class="metric"><span>Replay history</span><strong id="run-count">0</strong></div>
+          <div class="metric"><span>Latest cost</span><strong id="latest-cost">$0.00</strong></div>
+          <div class="metric"><span>Latest risk</span><strong id="latest-risk">0</strong></div>
+        </section>
+        <section class="grid">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Scenario builder</h2>
+              <span>Templates + replayable edits</span>
+            </div>
+            <div id="scenario-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Scenario detail</h2>
+              <span>Expected steps and injected failures</span>
+            </div>
+            <div id="scenario-detail"></div>
+          </section>
+        </section>
+        <section class="grid">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Run output</h2>
+              <span>Expected vs actual</span>
+            </div>
+            <div id="run-detail"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Replay history</h2>
+              <span>Deterministic runs</span>
+            </div>
+            <div id="history"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

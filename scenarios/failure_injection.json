@@ -1,0 +1,23 @@
+{
+  "scenario_id": "scenario-002",
+  "name": "Failure injection on camera stream",
+  "description": "Simulate a risky camera action that gets blocked for approval to validate pre-execution guardrails.",
+  "kind": "device_action",
+  "deterministic_seed": 11,
+  "tags": ["device", "approval", "risk"],
+  "steps": [
+    {
+      "step_id": "step-101",
+      "name": "Enable virtual camera stream",
+      "step_type": "device",
+      "target_id": "vdev-camera-01",
+      "action": "device.command",
+      "input_payload": {"capability": "camera.enable_stream", "enabled": true},
+      "estimated_cost_usd": 0.0,
+      "estimated_duration_ms": 180,
+      "risk_level": "high",
+      "failure_mode": "approval_required",
+      "expectation": {"summary_contains": "approval", "status": "blocked"}
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  --bg: #08101d;
+  --panel: rgba(17, 24, 39, 0.9);
+  --border: rgba(148, 163, 184, 0.18);
+  --text: #e5eefc;
+  --muted: #96a6c4;
+  --accent: #5ab5ff;
+  --ok: #23c483;
+  --warn: #f2a93b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: radial-gradient(circle at top, #13243f, var(--bg));
+  color: var(--text);
+}
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+.sidebar, .panel, .metric {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+}
+.sidebar {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.brand h1 { margin: 0 0 8px; }
+.brand p, small, span { color: var(--muted); }
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #1e67ff, var(--accent));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.hero, .grid {
+  display: grid;
+  gap: 16px;
+}
+.hero {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.metric, .panel {
+  border-radius: 18px;
+  padding: 18px;
+}
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.scenario-card, .target-card, .history-card, .detail-card, .step-row {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(8, 14, 24, 0.7);
+  padding: 14px;
+}
+.scenario-card, .step-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 10px;
+}
+.scenario-card {
+  background: rgba(12, 18, 31, 0.85);
+}
+.scenario-card.selected {
+  outline: 1px solid var(--accent);
+}
+.detail-card, .target-card, .history-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.step-row.ok {
+  border-color: rgba(35, 196, 131, 0.45);
+}
+.step-row.warn {
+  border-color: rgba(242, 169, 59, 0.45);
+}
+.compact {
+  padding: 16px;
+}
+@media (max-width: 1120px) {
+  .shell, .hero, .grid {
+    grid-template-columns: 1fr;
+  }
+}
